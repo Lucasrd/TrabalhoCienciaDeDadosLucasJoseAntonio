@@ -1,0 +1,226 @@
+=== RESULTADOS DOS MODELOS DE CLASSIFICAÇÃO ===
+Total de registros: 800 | Atributos usados: ['vitorias', 'empates', 'derrotas', 'gols_pro', 'gols_contra', 'saldo_gols', 'trocas_tecnico', 'divisao_serie_a']
+Melhores hiperparâmetros (via 5-fold CV): max_depth=10 (Árvore) | K=15 (KNN)
+
+--- Validação Cruzada Estratificada (5 folds, 800 registros) ---
+Árvore de Decisão: Acurácia: 0.8712 | Precisão (Macro): 0.8586 | Revocação (Macro): 0.8549 | F1-Score (Macro): 0.8566
+KNN:               Acurácia: 0.8712 | Precisão (Macro): 0.8873 | Revocação (Macro): 0.8229 | F1-Score (Macro): 0.8491
+
+Relatório por classe (CV 5-fold) - Árvore de Decisão:
+              precision    recall  f1-score   support
+
+          G4     0.8210    0.8313    0.8261       160
+        Meio     0.8903    0.8958    0.8930       480
+          Z4     0.8645    0.8375    0.8508       160
+
+    accuracy                         0.8712       800
+   macro avg     0.8586    0.8549    0.8566       800
+weighted avg     0.8713    0.8712    0.8712       800
+
+Relatório por classe (CV 5-fold) - KNN:
+              precision    recall  f1-score   support
+
+          G4     0.8792    0.8187    0.8479       160
+        Meio     0.8563    0.9437    0.8979       480
+          Z4     0.9262    0.7063    0.8014       160
+
+    accuracy                         0.8712       800
+   macro avg     0.8873    0.8229    0.8491       800
+weighted avg     0.8749    0.8712    0.8686       800
+
+--- Divisão Treino/Teste (80% treino / 20% teste = 160 registros) ---
+Árvore de Decisão: Acurácia: 0.8688 | Precisão (Macro): 0.8522 | Revocação (Macro): 0.8576 | F1-Score (Macro): 0.8549
+KNN:               Acurácia: 0.8500 | Precisão (Macro): 0.8806 | Revocação (Macro): 0.7847 | F1-Score (Macro): 0.8193
+
+--- Importância dos Atributos (Árvore de Decisão) ---
+vitorias           0.6381
+derrotas           0.1723
+saldo_gols         0.0594
+gols_contra        0.0525
+gols_pro           0.0456
+empates            0.0128
+trocas_tecnico     0.0109
+divisao_serie_a    0.0085
+
+--- Regras aprendidas pela Árvore de Decisão ---
+|--- vitorias <= 16.50
+|   |--- vitorias <= 11.50
+|   |   |--- derrotas <= 16.50
+|   |   |   |--- vitorias <= 10.50
+|   |   |   |   |--- derrotas <= 13.50
+|   |   |   |   |   |--- class: Meio
+|   |   |   |   |--- derrotas >  13.50
+|   |   |   |   |   |--- vitorias <= 8.50
+|   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |--- vitorias >  8.50
+|   |   |   |   |   |   |--- gols_contra <= 53.00
+|   |   |   |   |   |   |   |--- saldo_gols <= -3.00
+|   |   |   |   |   |   |   |   |--- saldo_gols <= -5.50
+|   |   |   |   |   |   |   |   |   |--- gols_pro <= 38.50
+|   |   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |   |   |   |--- gols_pro >  38.50
+|   |   |   |   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |   |   |--- saldo_gols >  -5.50
+|   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |   |--- saldo_gols >  -3.00
+|   |   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |--- gols_contra >  53.00
+|   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |--- vitorias >  10.50
+|   |   |   |   |--- gols_contra <= 60.00
+|   |   |   |   |   |--- class: Meio
+|   |   |   |   |--- gols_contra >  60.00
+|   |   |   |   |   |--- trocas_tecnico <= 0.50
+|   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |--- trocas_tecnico >  0.50
+|   |   |   |   |   |   |--- class: Z4
+|   |   |--- derrotas >  16.50
+|   |   |   |--- saldo_gols <= -11.50
+|   |   |   |   |--- vitorias <= 9.50
+|   |   |   |   |   |--- class: Z4
+|   |   |   |   |--- vitorias >  9.50
+|   |   |   |   |   |--- gols_pro <= 39.50
+|   |   |   |   |   |   |--- gols_contra <= 54.50
+|   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |--- gols_contra >  54.50
+|   |   |   |   |   |   |   |--- gols_pro <= 34.50
+|   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |   |--- gols_pro >  34.50
+|   |   |   |   |   |   |   |   |--- saldo_gols <= -16.50
+|   |   |   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |   |   |--- saldo_gols >  -16.50
+|   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |--- gols_pro >  39.50
+|   |   |   |   |   |   |--- class: Z4
+|   |   |   |--- saldo_gols >  -11.50
+|   |   |   |   |--- saldo_gols <= -5.50
+|   |   |   |   |   |--- gols_pro <= 46.00
+|   |   |   |   |   |   |--- gols_contra <= 45.50
+|   |   |   |   |   |   |   |--- gols_contra <= 43.50
+|   |   |   |   |   |   |   |   |--- trocas_tecnico <= 1.50
+|   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |   |   |--- trocas_tecnico >  1.50
+|   |   |   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |   |--- gols_contra >  43.50
+|   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |--- gols_contra >  45.50
+|   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |--- gols_pro >  46.00
+|   |   |   |   |   |   |--- divisao_serie_a <= 0.50
+|   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |--- divisao_serie_a >  0.50
+|   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |--- saldo_gols >  -5.50
+|   |   |   |   |   |--- class: Meio
+|   |--- vitorias >  11.50
+|   |   |--- derrotas <= 9.50
+|   |   |   |--- vitorias <= 14.50
+|   |   |   |   |--- class: Meio
+|   |   |   |--- vitorias >  14.50
+|   |   |   |   |--- saldo_gols <= 11.50
+|   |   |   |   |   |--- class: Meio
+|   |   |   |   |--- saldo_gols >  11.50
+|   |   |   |   |   |--- divisao_serie_a <= 0.50
+|   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |--- divisao_serie_a >  0.50
+|   |   |   |   |   |   |--- gols_contra <= 38.50
+|   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |--- gols_contra >  38.50
+|   |   |   |   |   |   |   |--- class: G4
+|   |   |--- derrotas >  9.50
+|   |   |   |--- vitorias <= 12.50
+|   |   |   |   |--- empates <= 7.50
+|   |   |   |   |   |--- gols_pro <= 41.50
+|   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |--- gols_pro >  41.50
+|   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |--- empates >  7.50
+|   |   |   |   |   |--- saldo_gols <= -17.50
+|   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |--- saldo_gols >  -17.50
+|   |   |   |   |   |   |--- gols_pro <= 45.50
+|   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |--- gols_pro >  45.50
+|   |   |   |   |   |   |   |--- gols_pro <= 48.50
+|   |   |   |   |   |   |   |   |--- gols_contra <= 49.00
+|   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |   |   |--- gols_contra >  49.00
+|   |   |   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |   |--- gols_pro >  48.50
+|   |   |   |   |   |   |   |   |--- gols_contra <= 47.00
+|   |   |   |   |   |   |   |   |   |--- gols_contra <= 45.50
+|   |   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |   |   |   |--- gols_contra >  45.50
+|   |   |   |   |   |   |   |   |   |   |--- class: Z4
+|   |   |   |   |   |   |   |   |--- gols_contra >  47.00
+|   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |--- vitorias >  12.50
+|   |   |   |   |--- class: Meio
+|--- vitorias >  16.50
+|   |--- vitorias <= 18.50
+|   |   |--- derrotas <= 8.50
+|   |   |   |--- class: G4
+|   |   |--- derrotas >  8.50
+|   |   |   |--- derrotas <= 12.50
+|   |   |   |   |--- gols_contra <= 33.50
+|   |   |   |   |   |--- empates <= 10.50
+|   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |--- empates >  10.50
+|   |   |   |   |   |   |--- gols_pro <= 40.50
+|   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |--- gols_pro >  40.50
+|   |   |   |   |   |   |   |--- class: G4
+|   |   |   |   |--- gols_contra >  33.50
+|   |   |   |   |   |--- saldo_gols <= 4.50
+|   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |--- saldo_gols >  4.50
+|   |   |   |   |   |   |--- saldo_gols <= 21.50
+|   |   |   |   |   |   |   |--- saldo_gols <= 18.50
+|   |   |   |   |   |   |   |   |--- gols_pro <= 57.00
+|   |   |   |   |   |   |   |   |   |--- gols_contra <= 46.50
+|   |   |   |   |   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |   |   |   |   |--- gols_contra >  46.50
+|   |   |   |   |   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |   |   |   |--- gols_pro >  57.00
+|   |   |   |   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |   |   |--- saldo_gols >  18.50
+|   |   |   |   |   |   |   |   |--- gols_pro <= 56.50
+|   |   |   |   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |   |   |   |--- gols_pro >  56.50
+|   |   |   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |--- saldo_gols >  21.50
+|   |   |   |   |   |   |   |--- class: G4
+|   |   |   |--- derrotas >  12.50
+|   |   |   |   |--- saldo_gols <= 16.00
+|   |   |   |   |   |--- saldo_gols <= 0.00
+|   |   |   |   |   |   |--- divisao_serie_a <= 0.50
+|   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |--- divisao_serie_a >  0.50
+|   |   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |--- saldo_gols >  0.00
+|   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |--- saldo_gols >  16.00
+|   |   |   |   |   |--- class: G4
+|   |--- vitorias >  18.50
+|   |   |--- derrotas <= 10.50
+|   |   |   |--- class: G4
+|   |   |--- derrotas >  10.50
+|   |   |   |--- derrotas <= 15.50
+|   |   |   |   |--- gols_contra <= 40.00
+|   |   |   |   |   |--- trocas_tecnico <= 0.50
+|   |   |   |   |   |   |--- derrotas <= 12.50
+|   |   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |   |--- derrotas >  12.50
+|   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |--- trocas_tecnico >  0.50
+|   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |--- gols_contra >  40.00
+|   |   |   |   |   |--- gols_pro <= 66.50
+|   |   |   |   |   |   |--- class: G4
+|   |   |   |   |   |--- gols_pro >  66.50
+|   |   |   |   |   |   |--- gols_pro <= 70.50
+|   |   |   |   |   |   |   |--- class: Meio
+|   |   |   |   |   |   |--- gols_pro >  70.50
+|   |   |   |   |   |   |   |--- class: G4
+|   |   |   |--- derrotas >  15.50
+|   |   |   |   |--- class: Meio
